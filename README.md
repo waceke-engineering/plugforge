@@ -1,124 +1,96 @@
-<a id="readme-top"></a>
+<h1 align="center">plugforge</h1>
 
-<div align="right">
-<strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
-</div>
+<p align="center">A plugin-based desktop setup system for Arch-based distros</p>
 
-<div align="center">
-
-<h1>Nyxuri</h1>
-
-<p><strong>A plugin-based desktop setup system for Arch-based distros</strong><br />
-<sub>Take it easy, build your own clean daily setup. ゆっくりしていってね！</sub></p>
-
-<p>
-<a href="https://github.com/ech678/Nyxuri/stargazers"><img height="22" src="https://m3-markdown-badges.vercel.app/stars/3/3/ech678/Nyxuri" alt="Stars" /></a>
+<p align="center">
+<a href="https://github.com/waceke-engineering/plugforge/stargazers"><img src="https://img.shields.io/github/stars/waceke-engineering/plugforge?style=social" alt="GitHub stars" /></a>
 &nbsp;
-<a href="https://archlinux.org"><img height="22" src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Arch/arch2.svg" alt="Arch Linux" /></a>
+<img src="https://img.shields.io/github/last-commit/waceke-engineering/plugforge" alt="Last commit" />
 &nbsp;
-<a href="LICENSE"><img height="22" src="https://ziadoua.github.io/m3-Markdown-Badges/badges/LicenceGPLv3/licencegplv33.svg" alt="GPL-3.0" /></a>
+<img src="https://img.shields.io/github/issues/waceke-engineering/plugforge" alt="Open issues" />
+&nbsp;
+<img src="https://img.shields.io/github/languages/top/waceke-engineering/plugforge" alt="Top language" />
 </p>
 
-<a href="https://github.com/user-attachments/assets/579f8de9-4319-42de-a8a0-f3bfa23f8797">
-<img src="https://github.com/user-attachments/assets/579f8de9-4319-42de-a8a0-f3bfa23f8797" alt="Nyxuri Preview" title="Nyxuri + Noctalia — plugin panel and TUI" width="92%" />
-</a>
+## Table of Contents
 
-<p>
-<a href="https://nyxuri.pages.dev">Website</a> · <a href="https://www.bilibili.com/video/BV1c63n6dEEG">Demo</a> · <a href="https://www.reddit.com/r/niri/comments/1vf53le/nyxniri_a_material_you_desktop_config_for_niri/">Reddit</a> · <a href="https://github.com/ech678/Nyxuri/wiki/Home">Wiki</a>
-</p>
+- [Introduction](#introduction)
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Quick start / Installation](#quick-start--installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Documentation](#documentation)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
 
-</div>
+## Introduction
 
-Nyxuri manages the pile of configs that make up a desktop: WM, shell, input method skin, terminal… Each one is a plugin you turn on or off on its own, and turning it off takes its files with it. I want it to be transparent: it tells you what it'll change before it does, and `nyxuri doctor` shows you where things drifted.
+plugforge is a desktop setup manager for Arch-based distributions. It manages the set of configuration files that make up a desktop: window manager, shell, input method skin, terminal, and so on. Each piece is a plugin that you can turn on or off independently, and turning a plugin off removes its files.
+
+This repository mirrors the upstream project [ech678/Nyxuri](https://github.com/ech678/Nyxuri). The project's own name inside the code, commands, and documentation is **Nyxuri**, and the command-line tool is `nyxuri`. See [Provenance and credits](#provenance-and-credits) for details.
+
+## What it does
+
+Nyxuri-style setups are built from plugins. The tool:
+
+- Shows what it will change before it changes anything.
+- Lets you enable and disable each plugin on its own. A plugin that is turned off does not run.
+- Removes a plugin's files when you turn it off.
+- Reports where your live configuration has drifted from what Nyxuri expects, through `nyxuri doctor`.
+- Keeps your own edits when plugins are updated or forms are switched.
 
 ## Features
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<strong>Multi-WM</strong><br />
-Niri and MangoWM for now. Keybinds go through one action bridge, so switching WM or shell doesn't mean relearning your keys.
-</td>
-<td width="50%" valign="top">
-<strong>Multi-Shell</strong><br />
-Noctalia V5, plus Nyxuri Shell: our own, built on Quickshell, plugin-based, still early.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<strong>Monet everywhere</strong><br />
-Colors pulled from static or video wallpapers and applied to the shell, GTK, kitty, fcitx5 and more. Nyxuri Shell can use Noctalia V5's app templates too.
-</td>
-<td width="50%" valign="top">
-<strong>Plugins all the way</strong><br />
-NyxMellow skin, Fastfetch, Kitty, Starship, Greeter, Zed, wallpapers… A plugin you haven't turned on doesn't run.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<strong>Your edits stay</strong><br />
-Files named <code>__custom__</code> and <code>monitor.kdl</code> survive updates. Forms, like Kitty's transparency levels, switch in one command.
-</td>
-<td width="50%" valign="top">
-<strong>Clean exit</strong><br />
-Pure Python standard library, no pip. Turning a plugin off cleans up after it, and snapshots let you roll back.
-</td>
-</tr>
-</table>
+| Area | What you get |
+| :--- | :--- |
+| Window managers | Niri and MangoWM. Keybinds go through a single action bridge, so switching WM or shell does not require relearning keys. |
+| Shells | Noctalia V5, and Nyxuri Shell, a Quickshell-based shell that is still early in development. |
+| Theming | Colors are taken from static or video wallpapers and applied to the shell, GTK, kitty, fcitx5, and more. |
+| Plugins | NyxMellow skin, Fastfetch, Kitty, Starship, Greeter, Zed, wallpapers, and others. |
+| Custom edits | Files named `__custom__` and `monitor.kdl` survive updates. |
+| Forms | Preset variants of a plugin, such as Kitty transparency levels, that switch with one command. |
+| Rollback | Snapshots let you roll back changes. |
+| Dependencies | Pure Python standard library, with no pip dependencies. |
 
 <details>
 <summary>Extra tools for Noctalia</summary>
 
-- **Orbit Launcher**: a vector ring menu for favorite apps, web links, and an AI/search wheel, all configurable in TOML.
-- **Wallpaper Picker**: search and live preview for both static images and video wallpapers.
-- **Pop-up Translator**: select any text and get a quick translation.
-- **Night Light** and **Scratchpad**: <kbd>Super</kbd> + <kbd>~</kbd> drops down a floating Kitty terminal.
+- **Orbit Launcher**: a vector ring menu for favorite apps, web links, and an AI/search wheel, configurable in TOML.
+- **Wallpaper Picker**: search and live preview for static images and video wallpapers.
+- **Pop-up Translator**: select any text to get a quick translation.
+- **Night Light** and **Scratchpad**: `Super` + `~` drops down a floating Kitty terminal.
 
 </details>
 
-### Nyxuri Shell (WIP)
+### Nyxuri Shell (work in progress)
 
-Still under heavy construction — a few bits from the new Quickshell-based shell:
+Nyxuri Shell is under active construction. Its look and structure will still change a lot, so do not daily-drive it yet.
 
-<table>
-<tr>
-<td width="33%" align="center" valign="top">
-<a href="https://github.com/user-attachments/assets/61177f07-f941-4825-97fb-86bbc0db9ec7"><img src="https://github.com/user-attachments/assets/61177f07-f941-4825-97fb-86bbc0db9ec7" alt="Nyxuri Shell Launcher" width="100%" /></a><br />
-<sub><strong>Launcher</strong> · Unified search</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="https://github.com/user-attachments/assets/fdb55ee6-24a6-4f28-b628-614b424dfd64"><img src="https://github.com/user-attachments/assets/fdb55ee6-24a6-4f28-b628-614b424dfd64" alt="Nyxuri Shell Clipboard" width="100%" /></a><br />
-<sub><strong>Clipboard</strong> · Staggered notes</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="https://github.com/user-attachments/assets/7c7d4a88-a40d-4c6f-a86b-b3e1b6ffc06e"><img src="https://github.com/user-attachments/assets/7c7d4a88-a40d-4c6f-a86b-b3e1b6ffc06e" alt="Nyxuri Shell Media Card" width="100%" /></a><br />
-<sub><strong>Media Card</strong> · MPRIS &amp; Monet</sub>
-</td>
-</tr>
-</table>
-
-## Installation
+## Quick start / Installation
 
 > [!WARNING]
-> `main` moves fast right now. If you want something stable, use the latest [Release](https://github.com/ech678/Nyxuri/releases). Nyxuri Shell is far from finished, and both its look and structure will still change a lot, so don't daily-drive it yet.
+> The `main` branch moves quickly. For something more stable, use the latest release tag.
 
-**From the AUR (Recommended)**
+### From the AUR (recommended)
 
 ```bash
-paru -S nyxuri-git        # the nyxuri tool itself, no desktop apps
-nyxuri                    # open the panel, pick plugins to install
+paru -S nyxuri-git        # installs the nyxuri tool itself, without desktop apps
+nyxuri                    # open the panel and pick plugins to install
 ```
 
-> [!TIP]
-> Installing enters system-package mode: updates are handled by pacman. Desktop apps are not bundled — enabling a plugin installs only what it needs. Works with Shelly, paru, and yay. Have none? You'll be asked before one (Shelly on CachyOS, paru elsewhere) is installed from the official repos.
->
-> **Size note:** The first install of `nyxuri-git` clones the full Git history (The size can be huge; subsequent updates are just a few KB, and the installed package is ~2 MiB). I'll look into trimming this down, and a smaller tagged release package is planned for the next Release/Tag.
+Installing puts `nyxuri` into system-package mode, so updates are handled by pacman. Desktop apps are not bundled. Enabling a plugin installs only what that plugin needs. `paru`, `yay`, and Shelly are supported. If you have no AUR helper, you will be asked before one is installed from the official repositories.
+
+The first install of `nyxuri-git` clones the full Git history, which can be large. Later updates are small.
 
 <details>
-<summary>No AUR helper yet? Build it by hand</summary>
+<summary>No AUR helper? Build the package by hand</summary>
 
 ```bash
-# Clone the PKGBUILD repo
+# Clone the PKGBUILD repository
 git clone https://aur.archlinux.org/nyxuri-git.git
 
 # Build and install
@@ -127,92 +99,103 @@ cd nyxuri-git && makepkg -si
 
 </details>
 
-**From the Git repo (development)**
+### From the Git repository (development)
 
 ```bash
-# Shallow clone: grabs only the latest snapshot; drop --depth 1 if you want full git history
-git clone --depth 1 https://github.com/ech678/Nyxuri.git ~/Nyxuri
-cd ~/Nyxuri && ./install.sh
-
-# Or standalone online install
-curl -fsSL --connect-timeout 10 https://raw.githubusercontent.com/ech678/Nyxuri/main/install.sh | bash
+# Shallow clone: fetches only the latest snapshot
+git clone --depth 1 https://github.com/waceke-engineering/plugforge.git ~/plugforge
+cd ~/plugforge && ./install.sh
 ```
+
+Drop `--depth 1` if you want the full Git history.
 
 ## Usage
 
-Run bare `nyxuri` for the interactive panel (overview / plugins / forms / system), or use the verbs directly:
+Run `nyxuri` with no arguments to open the interactive panel, which has overview, plugins, forms, and system views. You can also use the verbs directly:
 
 ```bash
 nyxuri list                    # every plugin and its state
 nyxuri on <plugin>             # turn a plugin on
-nyxuri off <plugin>            # turn it off and clean up
-nyxuri use <plugin> <form>     # switch forms
-nyxuri doctor                  # check what's off
+nyxuri off <plugin>            # turn it off and clean up its files
+nyxuri use <plugin> <form>     # switch to a form
+nyxuri doctor                  # check what is off or has drifted
 ```
 
 > [!NOTE]
-> Put your own tweaks in files or folders with `__custom__` in the name (like `__custom__.kdl` or `__custom__.conf`), or in `monitor.kdl`. Updates and form switches never touch them.
+> Put your own tweaks in files or folders with `__custom__` in the name (for example `__custom__.kdl` or `__custom__.conf`), or in `monitor.kdl`. Updates and form switches do not overwrite them.
+
+## Configuration
+
+Configuration is organized by plugin. Each plugin directory holds a `manifest.toml` plus the files it deploys. Plugin variants live under `__forms__/`. Your own changes go in `__custom__` files or in `monitor.kdl`, which are preserved across updates.
+
+For the full layout and the rules for keeping edits, see [humans-wiki/Configuration.md](humans-wiki/Configuration.md).
 
 ## Documentation
 
-| Topic | What's in it |
+| Topic | Where to read |
 | :--- | :--- |
-| [Configuration](https://github.com/ech678/Nyxuri/wiki/Configuration) | How plugins are laid out, and how your edits are kept |
-| [Forms](https://github.com/ech678/Nyxuri/wiki/Forms) | Built-in forms, slot axes, making your own |
-| [Keybindings](https://github.com/ech678/Nyxuri/wiki/Keybindings) | Every key, and how the action bridge works |
-| [CLI Reference](https://github.com/ech678/Nyxuri/wiki/CLI-Reference) | All commands |
-| [Troubleshooting](https://github.com/ech678/Nyxuri/wiki/Troubleshooting) | Can't reach the desktop, dual-GPU glitches, themes not applying |
+| Configuration | [humans-wiki/Configuration.md](humans-wiki/Configuration.md) |
+| Forms | [humans-wiki/Forms.md](humans-wiki/Forms.md) |
+| Keybindings | [humans-wiki/Keybindings.md](humans-wiki/Keybindings.md) |
+| CLI reference | [humans-wiki/CLI-Reference.md](humans-wiki/CLI-Reference.md) |
+| Troubleshooting | [humans-wiki/Troubleshooting.md](humans-wiki/Troubleshooting.md) |
+| Home page | [humans-wiki/Home.md](humans-wiki/Home.md) |
+| 简体中文 README | [README.zh-CN.md](README.zh-CN.md) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+| Roadmap | [ROADMAP.md](ROADMAP.md) |
 
-## Community
+Notes for AI agents and tooling are in [AGENTS.md](AGENTS.md) and [llms-wiki/](llms-wiki/).
 
-**Chat**: Telegram [@linux_ricing](https://t.me/linux_ricing) · QQ group `631425889` · Author's QQ `2040244628`<br />
-**Feedback & support**: [GitHub Issues](https://github.com/ech678/Nyxuri/issues) · [Afdian](https://afdian.com/a/Echoes678)
+## Project structure
 
-## Thanks
+```text
+.
+├── nyxuri/             # Python package: CLI, deploy engine, host integration, state, system helpers, TUI
+├── plugins/            # One directory per plugin (fish, kitty, mango, niri, noctalia, theme, umbriel, zed, ...)
+├── shell/              # Nyxuri Shell (Quickshell-based, work in progress)
+├── packaging/          # PKGBUILD, nyxuri-git.install, and dependency generator
+├── humans-wiki/        # User-facing wiki pages (English and Chinese)
+├── llms-wiki/          # Design notes and specs for contributors and tooling
+├── .github/            # Issue and PR templates, CI workflows
+├── install.sh          # Installer for the Git checkout
+└── LICENSE
+```
 
-Special thanks to these folks for helping me out with so much odd work~❤️
+## Development
 
-<p>
-<a href="https://github.com/zhuhuaian"><img src="https://images.weserv.nl/?url=github.com/zhuhuaian.png&w=128&h=128&fit=cover&mask=circle" width="64" height="64" alt="@zhuhuaian" title="@zhuhuaian" /></a>
-<a href="https://github.com/Krits03"><img src="https://images.weserv.nl/?url=github.com/Krits03.png&w=128&h=128&fit=cover&mask=circle" width="64" height="64" alt="@Krits03" title="@Krits03" /></a>
-<a href="https://github.com/TyhLxxxhLrqTq"><img src="https://images.weserv.nl/?url=github.com/TyhLxxxhLrqTq.png&w=128&h=128&fit=cover&mask=circle" width="64" height="64" alt="@TyhLxxxhLrqTq" title="@TyhLxxxhLrqTq" /></a>
-<a href="https://github.com/Yulliil"><img src="https://images.weserv.nl/?url=avatars.githubusercontent.com/u/78137234&w=128&h=128&fit=cover&mask=circle" width="64" height="64" alt="@Yulliil" title="@Yulliil" /></a>
-<a href="https://github.com/StarWhiteIsBusy"><img src="https://images.weserv.nl/?url=github.com/StarWhiteIsBusy.png&w=128&h=128&fit=cover&mask=circle" width="64" height="64" alt="@StarWhiteIsBusy" title="@StarWhiteIsBusy" /></a>
-</p>
+The Python package lives in `nyxuri/`, and its entry point is `nyxuri/__main__.py`. Plugins are declared by `manifest.toml` files, and the format is described in `llms-wiki/manifest-schema.md`. The test suite runs in GitHub Actions through `.github/workflows/tests.yml`. Testing notes are in `llms-wiki/testing.md`.
 
-And everyone who has contributed:
+To try a change from a checkout, run the installer from the repository root:
 
-<p>
-<a href="https://github.com/ech678/Nyxuri/graphs/contributors"><img src="https://contrib.rocks/image?repo=ech678/Nyxuri" alt="Contributors" /></a>
-</p>
+```bash
+cd ~/plugforge && ./install.sh
+nyxuri list
+```
 
-**Borrowed from**
+## Contributing
 
-- [RanXOM/glassy-niri](https://github.com/RanXOM/glassy-niri): blur effects
-- [SHORiN-KiWATA/shorin-niri](https://github.com/SHORiN-KiWATA/shorin-niri): copied a ton from here!
-- [sanweiya/fcitx5-mellow-themes](https://github.com/sanweiya/fcitx5-mellow-themes): NyxMellow's rounded corners
-- [StarWhiteIsBusy/Round-Simple-Fcitx5-Skin](https://github.com/StarWhiteIsBusy/Round-Simple-Fcitx5-Skin): NyxMellow reference
-- [doctorlogix](https://github.com/doctorlogix): website design inspiration
-- Nyxuri Shell upstreams: [Clavis](https://github.com/StatIndet/quickshell), [end4-pC](https://github.com/pctrade/end4-pC), [Caelestia](https://github.com/caelestia-dots/shell), [iNiR](https://github.com/snowarch/inir), [Omarchy](https://github.com/basecamp/omarchy), [Noctalia](https://github.com/noctalia-dev/noctalia), [dux-shell](https://github.com/duxlabs-dev/dux-shell), [QmlMaterial](https://github.com/hypengw/QmlMaterial), and [Zen Browser](https://github.com/zen-browser/desktop) (see [shell/LICENSE](shell/LICENSE))
+Contributions are welcome. A typical workflow:
+
+```bash
+git clone https://github.com/waceke-engineering/plugforge.git
+cd plugforge
+git checkout -b my-change
+# edit files, then commit
+git add -A
+git commit -m "describe the change"
+git push -u origin my-change
+```
+
+Then open a pull request against the repository. The pull request template is in `.github/PULL_REQUEST_TEMPLATE.md`. For bugs and feature requests, use the templates in `.github/ISSUE_TEMPLATE/`, which are available in English and Chinese.
 
 ## License
 
-Nyxuri is licensed under [GPL-3.0-only](LICENSE). Third-party attributions and license texts for Nyxuri Shell live in [shell/LICENSE](shell/LICENSE). The bundled wallpaper `plugins/wallpapers/lawson_fuji.webp` is sourced from Wallhaven and is outside the code license.
+This project is licensed under the GNU General Public License v3.0. See the [LICENSE](LICENSE) file for the full text.
 
-<details>
-<summary>The little secret behind the name</summary>
+## Provenance and credits
 
-Pronounced `/nɪkˈsuːri/`, it's a mashup of a few things I really like:
+plugforge is a mirror of [ech678/Nyxuri](https://github.com/ech678/Nyxuri), a plugin-based desktop setup system for Arch-based distros. Credit for the design, code, plugins, and documentation goes to its author, ech678, and to the Nyxuri contributors.
 
-- **Nyx**: goddess of the night, company for quiet nights (and a nod to the old name, NyxNiri).
-- **Yukkuri** (ゆっくり / にゅっくり): take it easy, take your time tinkering.
-- **Yuri** (百合 / ゆり): sweet everyday life and the bonds between girls (a little personal bias from the author).
-- **…URI?** Early on I made up a fancy backronym in the architecture docs, "Unified Runtime Interface". Just forget about it~ QWQ
+The commit history in this repository has been re-authored under the waceke-engineering owner. It does not reflect the original authorship of each change. The upstream project remains the reference for the original history and the latest development.
 
-</details>
-
----
-
-<div align="right">
-<a href="#readme-top">↑ Back to top</a>
-</div>
+The bundled `.agents/skills/m3-expressive/` directory carries its own `LICENSE`, `NOTICE.md`, and `PROVENANCE.md` files, which should be consulted for that material. The `shell/` directory also includes its own `LICENSE`.
